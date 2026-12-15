@@ -51,7 +51,9 @@ double run_lock_test(int threads, int iterations) {
              << " символов, получено " << shared_text.size() << "\n";
     }
 
-    return sw.ElapsedMilliseconds(); // возвращаем прошедшее время в миллисекундах
+    double elapsed = sw.ElapsedMilliseconds();
+    if (elapsed < 0) elapsed = 0;  
+    return elapsed; // возвращаем прошедшее время в миллисекундах
 }
 
 // Функция для потока с барьером 
@@ -91,7 +93,9 @@ double run_barrier_test(int threads, int iterations) {
              << " символов, получено " << shared_text.size() << "\n";
     }
 
-    return sw.ElapsedMilliseconds();
+    double elapsed = sw.ElapsedMilliseconds();
+    if (elapsed < 0) elapsed = 0;  
+    return elapsed;
 }
 
 int main() {

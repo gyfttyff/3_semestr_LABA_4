@@ -5,30 +5,49 @@ using namespace std;
 
 BankerState initializeState() {
     BankerState state;
-    state.processes = 5;
-    state.resources = 3;
+    
+    cout << "Настройка начального состояния системы\n";
+    
+    // Вводим размеры
+    cout << "Введите количество процессов (P): ";
+    cin >> state.processes;
+    cout << "Введите количество типов ресурсов (R): ";
+    cin >> state.resources;
 
-    // сколько ресурсов уже есть у каждого процесса
-    state.allocation = {
-        {0, 1, 0},  // P0
-        {2, 0, 0},  // P1
-        {3, 0, 2},  // P2
-        {2, 1, 1},  // P3
-        {0, 0, 2}   // P4
-    };
+    int P = state.processes;
+    int R = state.resources;
 
-    // максимальные потребности каждого процесса
-    state.max_need = {
-        {7, 5, 3},  // P0
-        {3, 2, 2},  // P1
-        {9, 0, 2},  // P2
-        {2, 2, 2},  // P3
-        {4, 3, 3}   // P4
-    };
+    // Выделяем память под матрицы нужного размера
+    state.allocation.resize(P, vector<int>(R));
+    state.max_need.resize(P, vector<int>(R));
+    state.available.resize(R);
 
-    // сколько ресурсов свободно
-    state.available = {3, 3, 2};
+    // Allocation (что уже есть)
+    cout << "\nВведите матрицу Allocation (" << P << " строк по " << R << " чисел):\n";
+    cout << "(Пример: если P0 имеет 0, 1, 0 - введите '0 1 0' и нажмите Enter)\n";
+    for (int i = 0; i < P; ++i) {
+        cout << "P" << i << ": ";
+        for (int j = 0; j < R; ++j) {
+            cin >> state.allocation[i][j];
+        }
+    }
 
+    // Max (максимум)
+    cout << "\nВведите матрицу Max (" << P << " строк по " << R << " чисел):\n";
+    for (int i = 0; i < P; ++i) {
+        cout << "P" << i << ": ";
+        for (int j = 0; j < R; ++j) {
+            cin >> state.max_need[i][j];
+        }
+    }
+
+    // Available (свободно)
+    cout << "\nВведите вектор Available (" << R << " чисел через пробел): ";
+    for (int j = 0; j < R; ++j) {
+        cin >> state.available[j];
+    }
+
+    cout << "\nСистема настроена!\n\n";
     return state;
 }
 
