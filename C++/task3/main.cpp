@@ -36,6 +36,10 @@ int main() {
         cout << "\nНомер процесса (или -1 для выхода): ";
         
         if (!(cin >> pid)) {
+            if (cin.eof()) {
+                cout << "\nКонец ввода. Завершение.\n";
+                break;
+            }
             cin.clear();
             cin.ignore(10000, '\n');
             cout << "Ошибка: введите число!\n";
@@ -76,11 +80,11 @@ int main() {
             continue;
         }
 
-        cout << "\n--- Обработка запроса P" << pid << " {";
+        cout << "\nОбработка запроса P" << pid << " {";
         for (int j = 0; j < state.resources; ++j) {
             cout << request[j] << (j == state.resources - 1 ? "" : ", ");
         }
-        cout << "} ---\n";
+        cout << "} \n";
 
         bool result = requestResources(state, pid, request);
 
