@@ -5,7 +5,7 @@
 #include "employees.h"   
 
 int main() {
-    size_t total_employees = 5000000; // сотрудников 5 млн.
+    size_t total_employees = 1000; // сотрудников 5 млн.
     int num_threads = 4;              //  4 потока 
     
     std::cout << "Генерация данных..." << std::endl;
@@ -26,8 +26,9 @@ int main() {
     // время ФИНИШ
     auto end_seq = std::chrono::high_resolution_clock::now();
     // разница между финишем и стартом в миллисекундах
-    auto time_seq = std::chrono::duration_cast<std::chrono::milliseconds>(end_seq - start_seq).count();
 
+    std::chrono::duration<double> diff_seq = end_seq - start_seq;
+    double time_seq = diff_seq.count();
    
     // ПАРАЛЛЕЛЬНЫЙ ЗАПУСК 
     
@@ -85,7 +86,8 @@ int main() {
     }
 
     auto end_par = std::chrono::high_resolution_clock::now(); // Финиш секундомера
-    auto time_par = std::chrono::duration_cast<std::chrono::milliseconds>(end_par - start_par).count();
+    std::chrono::duration<double> diff_par = end_par - start_par;
+    double time_par = diff_par.count();
 
     
     std::cout << "\nРЕЗУЛЬТАТЫ " << std::endl;
